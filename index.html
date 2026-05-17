@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Support Ramadhan · Buy Me a Coffee</title>
+<!-- Google Fonts & Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="css/index.css">
+
+</head>
+<body>
+
+<div class="coffee-bg bg-1">☕</div>
+<div class="coffee-bg bg-2">🍵</div>
+<div class="coffee-bg bg-3">☕</div>
+<div class="coffee-bg bg-4">✨</div>
+
+<div class="card">
+  <div class="coffee-icon">
+    <i class="fas fa-mug-hot"></i>
+  </div>
+
+  <h1>
+    Buy Me a Coffee ☕
+  </h1>
+  <div class="name-tag">
+    <i class="fas fa-code"></i> Ramadhan · Web Dev
+  </div>
+
+  <div class="description">
+    <i class="fas fa-heart" style="color:#e6a473;"></i> Hi! I'm Ramadhan, a web developer who loves creating interactive websites and creative projects. If you enjoy my work, you can support me with a cup of coffee ☕<br>
+  </div>
+
+  <!-- QRIS -->
+  <div class="qris-section">
+
+    <!-- Jika qris.png tidak tersedia, fallback tetap elegan dan informatif -->
+    <img src="img/dana.jpeg" alt="QRIS Code" class="qr-img" id="qrisImage" 
+         onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%23f7efe7%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2270%22%20r%3D%2222%22%20fill%3D%22%23c28a5a%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22100%22%20width%3D%2260%22%20height%3D%2212%22%20fill%3D%22%23b47c48%22%2F%3E%3Ctext%20x%3D%2290%22%20y%3D%22135%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%238a5a35%22%3EQRIS%20Demo%3C%2Ftext%3E%3C%2Fsvg%3E';">
+    <div class="qr-note">
+      <i class="fas fa-mobile-alt"></i> Scan via DANA atau bank
+    </div>
+  </div>
+
+  <!-- DANA dengan tombol copy -->
+  <div class="dana-card">
+    <div class="dana-left">
+      <div class="dana-icon">
+        <i class="fas fa-wallet"></i>
+      </div>
+      <div class="dana-info">
+        <div class="dana-label">Bank account no.</div>
+        <div class="dana-number" id="danaNumberDisplay">031-296-9091</div>
+      </div>
+    </div>
+    <button class="copy-btn" id="copyDanaBtn">
+      <i class="fas fa-copy"></i> Salin
+    </button>
+  </div>
+  <div id="copyFeedback"></div>
+
+  <!-- Dua tombol interaksi kecil namun manis -->
+  <div class="extra-support">
+    <button class="support-link" id="shareBtn">
+      <i class="fas fa-share-alt"></i> Bagikan
+    </button>
+  </div>
+
+  <hr />
+  <footer>
+    <i class="fas fa-crown"></i> Terima kasih! Setiap dukungan berarti.
+  </footer>
+</div>
+
+<div id="toastMessage" class="toast-msg">✨ Tersalin!</div>
+
+<script>
+  (function() {
+    // Konfigurasi nomor DANA asli (ubah sesuai kebutuhan)
+    const DANA_NUMBER = "031-296-9091";
+    const danaSpan = document.getElementById('danaNumberDisplay');
+    if (danaSpan) danaSpan.innerText = DANA_NUMBER;
+    
+    const toastEl = document.getElementById('toastMessage');
+    const showMessage = (msg, isError = false) => {
+      toastEl.innerText = msg || (isError ? "Gagal" : "✅ Berhasil!");
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 1700);
+    };
+
+    // Fungsi copy modern
+    async function copyToClipboard(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showMessage(successMsg || "Tersalin ke clipboard!");
+        const feedbackDiv = document.getElementById('copyFeedback');
+        if (feedbackDiv) {
+          feedbackDiv.innerHTML = `<span style="background:#e0f0e6; padding:3px 10px; border-radius:40px; font-size:0.65rem;"><i class="fas fa-check-circle"></i> ${successMsg || "Nomor disalin!"}</span>`;
+          setTimeout(() => { if(feedbackDiv) feedbackDiv.innerHTML = ''; }, 1300);
+        }
+        return true;
+      } catch(e) {
+        showMessage("⚠️ Salin manual: " + text, true);
+        if (document.getElementById('copyFeedback')) {
+          document.getElementById('copyFeedback').innerHTML = `<span style="background:#ffe1cf; padding:3px 8px; border-radius:30px; font-size:0.6rem;"><i class="fas fa-exclamation-triangle"></i> Salin: ${text}</span>`;
+          setTimeout(() => { if(document.getElementById('copyFeedback')) document.getElementById('copyFeedback').innerHTML = ''; }, 2000);
+        }
+        return false;
+      }
+    }
+
+    // Tombol copy DANA
+    const copyBtn = document.getElementById('copyDanaBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        copyToClipboard(DANA_NUMBER, "Nomor siap pakai ☕");
+      });
+    }
+
+    // QRIS click -> info scan
+    const qrisImg = document.getElementById('qrisImage');
+    if (qrisImg) {
+      qrisImg.addEventListener('click', () => {
+        showMessage("📱 Scan QRIS-ku untuk traktir kopi!", false);
+        if (navigator.vibrate) navigator.vibrate(30);
+      });
+      qrisImg.style.cursor = "pointer";
+      qrisImg.title = "Klik untuk info QRIS";
+    }
+
+
+    // Bagikan / share
+    const shareActionBtn = document.getElementById('shareBtn');
+    if (shareActionBtn) {
+      shareActionBtn.addEventListener('click', () => {
+        if (navigator.share) {
+          navigator.share({
+            title: 'Buy Me a Coffee - Ramadhan',
+            text: 'Dukung developer kreatif dengan segelas kopi ☕ Scan QRIS atau DANA!',
+            url: window.location.href,
+          }).catch(() => showMessage("Terima kasih sudah ingin berbagi!"));
+        } else {
+          copyToClipboard(window.location.href, "Link halaman disalin! Sebarkan dukungan ✨");
+        }
+      });
+    }
+
+    // Konfeti sederhana (ringan)
+    function createMiniConfetti() {
+      const colors = ['#c28a5a', '#e2b48c', '#d99e6b', '#f0caa3', '#b47c48'];
+      const pieceCount = 28;
+      for (let i=0; i<pieceCount; i++) {
+        const conf = document.createElement('div');
+        conf.style.position = 'fixed';
+        conf.style.width = Math.random() * 7 + 4 + 'px';
+        conf.style.height = conf.style.width;
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.borderRadius = '50%';
+        conf.style.pointerEvents = 'none';
+        conf.style.zIndex = '9999';
+        conf.style.left = Math.random() * window.innerWidth + 'px';
+        conf.style.top = '-15px';
+        conf.style.opacity = '0.85';
+        document.body.appendChild(conf);
+        const duration = 700 + Math.random() * 400;
+        const moveX = (Math.random() - 0.5) * 80;
+        const rotation = Math.random() * 300;
+        conf.animate([
+          { transform: `translate(0px, 0px) rotate(0deg)`, opacity: 0.9 },
+          { transform: `translate(${moveX}px, ${window.innerHeight + 40}px) rotate(${rotation}deg)`, opacity: 0 }
+        ], { duration: duration, easing: 'cubic-bezier(0.3, 0.8, 0.5, 1)' });
+        setTimeout(() => conf.remove(), duration + 50);
+      }
+    }
+
+    // Jika klik pada dana-card (area selain tombol) juga copy nomor
+    const danaCardArea = document.querySelector('.dana-card');
+    if (danaCardArea) {
+      danaCardArea.addEventListener('click', (e) => {
+        if (e.target.closest('.copy-btn')) return;
+        copyToClipboard(DANA_NUMBER, "Nomor DANA tersalin ✔️");
+      });
+    }
+
+    // Pastikan tidak ada scroll yang muncul (body overflow hidden sudah di set)
+    // Tambahan inline style untuk jaga2
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    
+    // Jika ada konten card overflow yg tidak diinginkan, kita pastikan max-height
+    // Namun karena desain sudah ringkas, tidak ada scroll horizontal / vertikal di body.
+    // Fallback untuk kondisi landscape sangat kecil
+    window.addEventListener('resize', () => {
+      // tetap pastikan body tidak scroll
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+    });
+  })();
+</script>
+</body>
+</html>

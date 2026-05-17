@@ -1,0 +1,369 @@
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* PASTIKAN TIDAK ADA SCROLL - body & html fixed 100vh, overflow hidden */
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  body {
+    background: linear-gradient(145deg, #f9eee4 0%, #f1e2d4 100%);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    margin: 0;
+    position: relative;
+  }
+
+  /* dekorasi kopi animasi (tidak mengganggu scroll) */
+  .coffee-bg {
+    position: absolute;
+    font-size: 90px;
+    opacity: 0.08;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+  .bg-1 { top: 3%; left: 2%; transform: rotate(-12deg); animation: float 12s infinite ease-in-out; }
+  .bg-2 { bottom: 3%; right: 2%; transform: rotate(8deg); animation: float 14s infinite reverse; }
+  .bg-3 { top: 20%; right: 3%; font-size: 65px; opacity: 0.06; animation: float 18s infinite; }
+  .bg-4 { bottom: 10%; left: 3%; font-size: 70px; opacity: 0.07; animation: float 10s infinite alternate; }
+
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(4deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  /* KARTU UTAMA — ukuran responsif tapi muat 1 layar penuh */
+  .card {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(0px);
+    width: 100%;
+    max-width: 440px;
+    max-height: 95vh;
+    padding: 1.4rem 1.5rem 1.5rem;
+    border-radius: 48px;
+    text-align: center;
+    box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.3), 0 6px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    z-index: 2;
+    border: 1px solid rgba(255, 245, 235, 0.8);
+    overflow-y: auto; /* izinkan scroll internal jika konten terlalu padat, tapi hampir tidak terlihat karena ukuran pas */
+    scrollbar-width: thin;
+  }
+
+  /* Sembunyikan scrollbar internal agar tetap rapi tapi fungsional jika perlu (tapi desain dipastikan muat) */
+  .card::-webkit-scrollbar {
+    width: 4px;
+    background: transparent;
+  }
+  .card::-webkit-scrollbar-thumb {
+    background: #dbb894;
+    border-radius: 10px;
+  }
+
+  /* Ketinggian maksimal dipastikan konten ringkas */
+  .coffee-icon {
+    font-size: 2.7rem;
+    background: #f9ede2;
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02), 0 6px 12px rgba(158, 88, 34, 0.12);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #4a2a16;
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .name-tag {
+    background: #f1e0d3;
+    border-radius: 60px;
+    padding: 4px 14px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #aa6f42;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .description {
+    background: #fefaf7;
+    padding: 10px 12px;
+    border-radius: 28px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #5c3e2b;
+    margin: 12px 0 14px;
+    box-shadow: inset 0 0 0 1px rgba(210, 160, 110, 0.15);
+  }
+
+  .description i {
+    color: #c28a5a;
+  }
+
+  /* QRIS SECTION - lebih kompak */
+  .qris-section {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 10px 8px 8px;
+    margin: 8px 0 10px;
+    box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .qris-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #b47c48;
+    background: #fff0e6;
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 40px;
+    margin-bottom: 8px;
+  }
+
+  .qr-img {
+    max-width: 140px;
+    width: 45%;
+    border-radius: 20px;
+    background: white;
+    padding: 6px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .qr-img:hover {
+    transform: scale(1.02);
+  }
+
+  .qr-note {
+    font-size: 0.6rem;
+    margin-top: 5px;
+    color: #b68b60;
+  }
+
+  /* DANA CARD lebih compact */
+  .dana-card {
+    background: linear-gradient(115deg, #fff3e9, #ffefe5);
+    border-radius: 38px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 0 8px;
+    border: 1px solid #ffdec6;
+  }
+
+  .dana-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dana-icon {
+    background: #1f8a4c;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 8px rgba(31, 138, 76, 0.2);
+  }
+
+  .dana-info {
+    text-align: left;
+  }
+
+  .dana-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #7b5a3e;
+    letter-spacing: 0.5px;
+  }
+
+  .dana-number {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #3b2a1f;
+    font-family: monospace;
+    background: rgba(255,250,240,0.7);
+    padding: 0px 6px;
+    border-radius: 30px;
+  }
+
+  .copy-btn {
+    background: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: #6b3f1c;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .copy-btn:hover {
+    background: #e9daca;
+    transform: scale(0.96);
+  }
+
+  /* feedback copy kecil */
+  #copyFeedback {
+    font-size: 0.6rem;
+    min-height: 20px;
+    margin-top: 2px;
+    text-align: center;
+  }
+
+  /* tombol extra support (2 tombol sejajar) */
+  .extra-support {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 12px 0 6px;
+  }
+  .support-link {
+    background: transparent;
+    border: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #8f5a32;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .support-link:hover {
+    background: #f5e6db;
+  }
+
+  hr {
+    margin: 8px 0 6px;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, #eedbcb, transparent);
+  }
+  footer {
+    font-size: 0.6rem;
+    color: #b6987c;
+    margin-top: 6px;
+  }
+
+  /* Toast tidak mengganggu layout */
+  .toast-msg {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: rgba(46, 36, 29, 0.92);
+    backdrop-filter: blur(6px);
+    color: #ffefdf;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast-msg.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  /* Pastikan tidak ada overflow pada container manapun di layar kecil */
+  @media (max-width: 480px) {
+    .card {
+      padding: 1rem 1.2rem 1.2rem;
+      max-height: 98vh;
+    }
+    .qr-img {
+      max-width: 120px;
+    }
+    .dana-number {
+      font-size: 0.85rem;
+    }
+    .copy-btn {
+      padding: 6px 12px;
+    }
+    h1 {
+      font-size: 1.6rem;
+    }
+    .coffee-icon {
+      width: 56px;
+      height: 56px;
+      line-height: 56px;
+      font-size: 2.2rem;
+    }
+    .description {
+      font-size: 0.75rem;
+      padding: 8px 10px;
+    }
+  }
+
+  /* untuk perpendekan konten jika terlalu tinggi (tapi semua muat) */
+  @media (max-height: 700px) {
+    .card {
+      padding: 0.8rem 1rem 0.9rem;
+    }
+    .description {
+      margin: 6px 0 8px;
+      padding: 6px 10px;
+    }
+    .qris-section {
+      padding: 5px 8px 5px;
+      margin: 5px 0;
+    }
+    .dana-card {
+      margin: 8px 0 6px;
+      padding: 8px 12px;
+    }
+    .extra-support {
+      margin: 6px 0 2px;
+    }
+    .coffee-icon {
+      margin-bottom: 4px;
+    }
+  }
